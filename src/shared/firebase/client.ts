@@ -24,8 +24,8 @@ let authInstance: Auth | null = null;
 
 if (isFirebaseConfigured) {
   app = getApps().length > 0 ? getApps()[0] : initializeApp(firebaseConfig);
-  dbInstance = getFirestore(app);
   authInstance = getAuth(app);
+  dbInstance = getFirestore(app);
 }
 
 export const db = dbInstance;

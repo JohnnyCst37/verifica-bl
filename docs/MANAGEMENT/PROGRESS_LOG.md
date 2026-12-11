@@ -29,3 +29,7 @@
 ## 2026-12-11 — Deploy de Rules em `cme-hospital` & Suporte à Coluna `Cartao` no CSV
 - Adição de `firebase.json` e `.firebaserc` apontando para o projeto `cme-hospital` e deploy concluído de `firestore.rules` e `firestore.indexes.json` via Firebase CLI.
 - Atualização de `csvParser.ts`, `bolaoWriteService.ts`, `CsvImporterSection.tsx` e `csvParser.test.ts` para suportar nativamente o formato padrão `Versao;Grupo;Cartao;Num_Jogo;D1..D6;Jogo_Completo` (com fallback automático de cálculo de cartão quando ausente).
+
+## 2026-12-11 — Fix Permissão Firestore na Escrita Admin (`Missing or insufficient permissions`)
+- Atualização de `firestore.rules` (com deploy imediato em `cme-hospital`): `isAdmin()` valida `email.lower() == 'fernandesjohnnys@gmail.com'` aceitando `email_verified == true || sign_in_provider == 'google.com'`.
+- Inicialização de `getAuth(app)` antes de `getFirestore(app)` em `src/shared/firebase/client.ts` e refresh forçado do ID token (`getIdToken(true)`) antes de escritas em `src/modules/admin/services/bolaoWriteService.ts`.

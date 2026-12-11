@@ -10,9 +10,22 @@ import {
   FIRESTORE_DOCS,
 } from '../../../shared/domain/bolaoConstants';
 import type { Jogo } from '../../../shared/domain/bolao.types';
-import { db } from '../../../shared/firebase/client';
+import { auth, db } from '../../../shared/firebase/client';
 
 const BATCH_LIMIT = 400;
+
+async function ensureAdminSession(): Promise<void> {
+  if (!db) {
+    throw new Error('Firestore não configurado.');
+  }
+  const user = auth?.currentUser;
+  if (!user) {
+    throw new Error(
+      'Sessão administrativa ausente. Saia e entre novamente com Google.',
+    );
+  }
+  await user.getIdToken(true);
+}
 
 async function syncSnapshotJogos(): Promise<void> {
   if (!db) return;
@@ -55,6 +68,7 @@ async function syncSnapshotJogos(): Promise<void> {
 }
 
 export async function batchImportJogos(jogos: readonly Jogo[]): Promise<number> {
+  await ensureAdminSession();
   if (!db) {
     throw new Error('Firestore não configurado.');
   }
@@ -94,6 +108,7 @@ export async function publishSorteioOficial(params: {
   concurso: string;
   adminEmail?: string | null;
 }): Promise<void> {
+  await ensureAdminSession();
   if (!db) {
     throw new Error('Firestore não configurado.');
   }
@@ -115,6 +130,7 @@ export async function publishSorteioOficial(params: {
 export async function clearSorteioOficial(
   adminEmail?: string | null,
 ): Promise<void> {
+  await ensureAdminSession();
   if (!db) {
     throw new Error('Firestore não configurado.');
   }
