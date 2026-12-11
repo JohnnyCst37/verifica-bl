@@ -28,7 +28,7 @@ export function ManualJogosSection({
   };
 
   return (
-    <GlassCard className="p-5 sm:p-6 space-y-4">
+    <GlassCard className="p-4 sm:p-6 space-y-4">
       <div>
         <h3 className="text-base font-semibold text-white">
           Cadastrar os 5 Jogos Manuais (Jogo {String(JOGO_MANUAL_NUMERO).padStart(3, '0')})
@@ -73,7 +73,7 @@ export function ManualJogosSection({
         whileTap={{ scale: 0.98 }}
         disabled={saving}
         onClick={() => void handleSave()}
-        className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:opacity-50"
+        className="inline-flex min-h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:opacity-50"
       >
         <Save className="h-4 w-4 text-emerald-600" />
         {saving ? 'Salvando...' : 'Salvar os 5 Jogos Manuais'}

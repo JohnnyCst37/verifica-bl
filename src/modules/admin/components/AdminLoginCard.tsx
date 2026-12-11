@@ -42,7 +42,7 @@ export function AdminLoginCard({
 }: AdminLoginCardProps) {
   return (
     <GlassCard className="mx-auto max-w-3xl grid grid-cols-1 md:grid-cols-2">
-      <div className="p-6 sm:p-8 flex flex-col justify-between space-y-6">
+      <div className="p-5 sm:p-8 flex flex-col justify-between space-y-5 sm:space-y-6">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-amber-300">
             <LockKeyhole className="h-5 w-5" />
@@ -75,11 +75,15 @@ export function AdminLoginCard({
             whileTap={{ scale: 0.98 }}
             disabled={!isFirebaseConfigured || submitting}
             onClick={() => void onLoginGoogle()}
-            className="inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-xl bg-white text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:opacity-50"
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-white text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:opacity-50"
           >
             <GoogleIcon />
             <span>{submitting ? 'Conectando ao Google...' : 'Entrar com Google'}</span>
           </motion.button>
+
+          <p className="md:hidden text-[11px] leading-relaxed text-zinc-400">
+            Somente a conta autorizada pode publicar o sorteio ou importar jogos. O painel público permanece somente leitura.
+          </p>
         </div>
       </div>
 

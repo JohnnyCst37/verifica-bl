@@ -38,7 +38,7 @@ export function CsvImporterSection({ onImportSuccess }: CsvImporterSectionProps)
   };
 
   return (
-    <GlassCard className="p-5 sm:p-6 space-y-4">
+    <GlassCard className="p-4 sm:p-6 space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h3 className="text-base font-semibold text-white">
@@ -93,7 +93,7 @@ export function CsvImporterSection({ onImportSuccess }: CsvImporterSectionProps)
             </span>
           </div>
 
-          <div className="grid grid-cols-5 gap-2">
+          <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
             {contagemPorGrupo.map((item) => (
               <div
                 key={item.grupo}
@@ -122,7 +122,7 @@ export function CsvImporterSection({ onImportSuccess }: CsvImporterSectionProps)
             whileTap={{ scale: 0.98 }}
             disabled={importing || parseResult.jogos.length === 0}
             onClick={() => void handleConfirm()}
-            className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:opacity-50"
+            className="inline-flex min-h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:opacity-50"
           >
             <UploadCloud className="h-4 w-4 text-emerald-600" />
             {importing

@@ -33,3 +33,7 @@
 ## 2026-12-11 — Fix Permissão Firestore na Escrita Admin (`Missing or insufficient permissions`)
 - Atualização de `firestore.rules` (com deploy imediato em `cme-hospital`): `isAdmin()` valida `email.lower() == 'fernandesjohnnys@gmail.com'` aceitando `email_verified == true || sign_in_provider == 'google.com'`.
 - Inicialização de `getAuth(app)` antes de `getFirestore(app)` em `src/shared/firebase/client.ts` e refresh forçado do ID token (`getIdToken(true)`) antes de escritas em `src/modules/admin/services/bolaoWriteService.ts`.
+
+## 2026-12-11 — Refinamento Mobile-First para Smartphones (`/glass-spatial-ui-pro`)
+- Ajustes de viewport (`viewport-fit=cover`, `theme-color`), prevenção de zoom automático no iOS (`text-base`/`text-lg` em inputs e selects), `touch-action: manipulation`, safe-area inferior e áreas de toque mínimas `>= 40–44px`.
+- Otimização dos componentes do painel `/` e `/admin`: carrossel horizontal com scroll-snap para os 5 grupos em telas estreitas, grades 6x1 simétricas para as dezenas (`grid-cols-6`), `ScrollToTopButton` translúcido flutuante e botões em largura total no celular.

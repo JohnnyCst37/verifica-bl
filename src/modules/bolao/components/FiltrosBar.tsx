@@ -29,25 +29,25 @@ export function FiltrosBar({
   hasActiveFilters,
 }: FiltrosBarProps) {
   return (
-    <GlassCard className="p-4 space-y-3.5">
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+    <GlassCard className="p-3.5 sm:p-4 space-y-3">
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
         <button
           type="button"
           onClick={() => onGrupoChange(0)}
-          className={`shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+          className={`min-h-9 shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
             filtros.grupo === 0
               ? 'bg-white text-zinc-950'
               : 'border border-white/[0.08] bg-white/[0.04] text-zinc-400 hover:bg-white/[0.08] hover:text-zinc-100'
           }`}
         >
-          Todos (5 Grupos)
+          Todos (5)
         </button>
         {GRUPOS_DISPONIVEIS.map((g) => (
           <button
             key={g}
             type="button"
             onClick={() => onGrupoChange(g)}
-            className={`shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+            className={`min-h-9 shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
               filtros.grupo === g
                 ? 'bg-white text-zinc-950'
                 : 'border border-white/[0.08] bg-white/[0.04] text-zinc-400 hover:bg-white/[0.08] hover:text-zinc-100'
@@ -58,15 +58,15 @@ export function FiltrosBar({
         ))}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5 items-center">
         <select
           aria-label="Filtrar por cartão"
           value={filtros.cartao}
           onChange={(e) => onCartaoChange(Number(e.target.value))}
-          className="h-10 rounded-xl border border-white/10 bg-black/40 px-3 text-sm text-zinc-100 focus:border-white/30 focus:outline-none"
+          className="h-11 sm:h-10 rounded-xl border border-white/10 bg-black/40 px-3 text-base sm:text-sm text-zinc-100 focus:border-white/30 focus:outline-none"
         >
           <option value={0} className="bg-zinc-950">
-            Todos os cartões (01 a 28)
+            Cartões (01–28)
           </option>
           {CARTOES_LISTA.map((c) => (
             <option key={c} value={c} className="bg-zinc-950">
@@ -80,21 +80,22 @@ export function FiltrosBar({
           <input
             type="text"
             inputMode="numeric"
+            pattern="[0-9]*"
             value={filtros.buscaJogo}
             onChange={(e) => onBuscaJogoChange(e.target.value)}
-            placeholder="Buscar jogo (001 a 084)"
+            placeholder="Jogo (001–084)"
             aria-label="Buscar por número do jogo"
-            className="h-10 w-full rounded-xl border border-white/10 bg-black/40 pl-9 pr-3 text-sm text-white placeholder:text-zinc-500 focus:border-white/30 focus:outline-none"
+            className="h-11 sm:h-10 w-full rounded-xl border border-white/10 bg-black/40 pl-9 pr-3 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-white/30 focus:outline-none"
           />
         </div>
 
-        <div className="flex items-center justify-between gap-2">
+        <div className="col-span-2 sm:col-span-1 flex items-center justify-between gap-2 pt-0.5 sm:pt-0">
           <button
             type="button"
             role="switch"
             aria-checked={filtros.apenasPremiados}
             onClick={() => onApenasPremiadosChange(!filtros.apenasPremiados)}
-            className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-medium text-zinc-200 select-none"
+            className="inline-flex min-h-10 items-center gap-2.5 text-xs sm:text-sm font-medium text-zinc-200 select-none"
           >
             <span
               className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition ${

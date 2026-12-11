@@ -15,6 +15,7 @@ import {
   filtrarEAgruparCartoes,
 } from '../shared/domain/matchEngine';
 import { StatusBanner } from '../shared/ui/StatusBanner';
+import { ScrollToTopButton } from '../shared/ui/ScrollToTopButton';
 
 export function ConferenciaPage() {
   const { jogos, sorteioOficial, loading, error, isDemoMode } = useBolaoData();
@@ -53,13 +54,13 @@ export function ConferenciaPage() {
   const temDezenasAtivas = dezenasAtivas.length === DEZENAS_POR_JOGO;
 
   return (
-    <div className="min-h-screen spatial-backdrop text-zinc-100 pb-14">
+    <div className="min-h-screen spatial-backdrop text-zinc-100 safe-bottom">
       <BolaoHeader
         isDemoMode={isDemoMode}
         totalJogosCarregados={jogos.length}
       />
 
-      <main className="mx-auto max-w-6xl px-4 pt-6 space-y-5">
+      <main className="mx-auto max-w-6xl px-3 sm:px-4 pt-4 sm:pt-6 space-y-4 sm:space-y-5">
         {isDemoMode && (
           <StatusBanner tone="warning" title="Modo Demonstração Local ativo">
             Exibindo 420 jogos de exemplo em memória porque o Firebase ainda não foi
@@ -106,6 +107,8 @@ export function ConferenciaPage() {
           onResetFiltros={resetFiltros}
         />
       </main>
+
+      <ScrollToTopButton />
     </div>
   );
 }

@@ -27,7 +27,7 @@ export function SorteioPublisherSection({
   } = useSorteioPublish(sorteioAtual, adminEmail);
 
   return (
-    <GlassCard className="p-5 sm:p-6 space-y-4">
+    <GlassCard className="p-4 sm:p-6 space-y-4">
       <div>
         <h3 className="text-base font-semibold text-white">
           Publicar Dezenas Oficiais (31/12)
@@ -50,7 +50,7 @@ export function SorteioPublisherSection({
           type="text"
           value={concurso}
           onChange={(e) => setConcurso(e.target.value)}
-          className="h-10 w-full max-w-sm rounded-xl border border-white/10 bg-black/40 px-3.5 text-sm text-white focus:border-white/30 focus:outline-none"
+          className="h-11 sm:h-10 w-full max-w-sm rounded-xl border border-white/10 bg-black/40 px-3.5 text-base sm:text-sm text-white focus:border-white/30 focus:outline-none"
         />
       </div>
 
@@ -71,13 +71,13 @@ export function SorteioPublisherSection({
         <StatusBanner tone={feedback.tone}>{feedback.message}</StatusBanner>
       )}
 
-      <div className="flex flex-wrap items-center gap-3 pt-1">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 pt-1">
         <motion.button
           type="button"
           whileTap={{ scale: 0.98 }}
           disabled={saving}
           onClick={() => void publicar()}
-          className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:opacity-50"
+          className="inline-flex min-h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:opacity-50"
         >
           <CheckCircle2 className="h-4 w-4 text-emerald-600" />
           {saving ? 'Publicando...' : 'Publicar Resultado Oficial'}
@@ -87,7 +87,7 @@ export function SorteioPublisherSection({
           type="button"
           disabled={saving}
           onClick={() => void limpar()}
-          className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-zinc-300 transition hover:bg-white/[0.08] disabled:opacity-50"
+          className="inline-flex min-h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-zinc-300 transition hover:bg-white/[0.08] disabled:opacity-50"
         >
           <Trash2 className="h-4 w-4" /> Limpar Publicação
         </button>

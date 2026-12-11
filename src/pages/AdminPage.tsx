@@ -27,20 +27,23 @@ export function AdminPage() {
   const [activeTab, setActiveTab] = useState<AdminTab>('sorteio');
 
   return (
-    <div className="min-h-screen spatial-backdrop text-zinc-100 pb-14">
-      <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-black/60 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3.5">
-          <div className="flex items-center gap-3">
+    <div className="min-h-screen spatial-backdrop text-zinc-100 safe-bottom">
+      <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-black/70 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2.5 px-3 py-2.5 sm:px-4 sm:py-3.5">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-white/[0.1]"
+              className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 text-xs font-medium text-zinc-200 hover:bg-white/[0.1]"
             >
-              <ArrowLeft className="h-4 w-4" /> Voltar ao Painel
+              <ArrowLeft className="h-4 w-4" />
+              <span className="hidden sm:inline">Voltar ao Painel</span>
+              <span className="sm:hidden">Voltar</span>
             </Link>
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-amber-300" />
-              <h1 className="text-base font-semibold text-white">
-                Administração do Bolão
+            <div className="flex items-center gap-2 min-w-0">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-amber-300" />
+              <h1 className="text-sm sm:text-base font-semibold text-white truncate">
+                <span className="sm:hidden">Admin</span>
+                <span className="hidden sm:inline">Administração do Bolão</span>
               </h1>
             </div>
           </div>
@@ -49,7 +52,7 @@ export function AdminPage() {
             <button
               type="button"
               onClick={() => void logout()}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 text-xs font-medium text-zinc-300 hover:bg-white/[0.1]"
+              className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 text-xs font-medium text-zinc-300 hover:bg-white/[0.1]"
             >
               <LogOut className="h-3.5 w-3.5" /> Sair
             </button>
@@ -57,7 +60,7 @@ export function AdminPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 pt-6 space-y-5">
+      <main className="mx-auto max-w-5xl px-3 sm:px-4 pt-4 sm:pt-6 space-y-4 sm:space-y-5">
         {loadingAuth ? (
           <div className="h-44 rounded-2xl border border-white/[0.08] bg-white/[0.03] backdrop-blur-xl animate-pulse" />
         ) : !user ? (
@@ -79,11 +82,11 @@ export function AdminPage() {
               </span>
             </div>
 
-            <nav className="flex items-center gap-2 overflow-x-auto pb-1">
+            <nav className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
               <button
                 type="button"
                 onClick={() => setActiveTab('sorteio')}
-                className={`shrink-0 rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                className={`min-h-10 shrink-0 rounded-xl px-4 py-2 text-xs font-semibold transition ${
                   activeTab === 'sorteio'
                     ? 'bg-white text-zinc-950'
                     : 'border border-white/[0.08] bg-white/[0.04] text-zinc-400 hover:text-zinc-100'
@@ -94,7 +97,7 @@ export function AdminPage() {
               <button
                 type="button"
                 onClick={() => setActiveTab('csv')}
-                className={`shrink-0 rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                className={`min-h-10 shrink-0 rounded-xl px-4 py-2 text-xs font-semibold transition ${
                   activeTab === 'csv'
                     ? 'bg-white text-zinc-950'
                     : 'border border-white/[0.08] bg-white/[0.04] text-zinc-400 hover:text-zinc-100'
@@ -105,7 +108,7 @@ export function AdminPage() {
               <button
                 type="button"
                 onClick={() => setActiveTab('manuais')}
-                className={`shrink-0 rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                className={`min-h-10 shrink-0 rounded-xl px-4 py-2 text-xs font-semibold transition ${
                   activeTab === 'manuais'
                     ? 'bg-white text-zinc-950'
                     : 'border border-white/[0.08] bg-white/[0.04] text-zinc-400 hover:text-zinc-100'

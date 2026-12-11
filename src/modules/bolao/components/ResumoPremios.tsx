@@ -17,11 +17,11 @@ export function ResumoPremios({
 }: ResumoPremiosProps) {
   return (
     <section className="space-y-3">
-      <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+      <div className="grid grid-cols-3 gap-2 sm:gap-4">
         <GlassCard
           interactive
           highlight={temDezenasAtivas && resumo.senas > 0 ? 'amber' : 'none'}
-          className="p-4 sm:p-5"
+          className="p-3 sm:p-5"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-zinc-400">Senas (6)</span>
@@ -44,7 +44,7 @@ export function ResumoPremios({
         <GlassCard
           interactive
           highlight={temDezenasAtivas && resumo.quinas > 0 ? 'emerald' : 'none'}
-          className="p-4 sm:p-5"
+          className="p-3 sm:p-5"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-zinc-400">Quinas (5)</span>
@@ -67,7 +67,7 @@ export function ResumoPremios({
         <GlassCard
           interactive
           highlight={temDezenasAtivas && resumo.quadras > 0 ? 'emerald' : 'none'}
-          className="p-4 sm:p-5"
+          className="p-3 sm:p-5"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-zinc-400">Quadras (4)</span>
@@ -88,7 +88,7 @@ export function ResumoPremios({
         </GlassCard>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+      <div className="flex gap-2 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-3 px-3 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-5">
         {resumo.porGrupo.map((g) => {
           const premiados = g.senas + g.quinas + g.quadras;
           const ativo = grupoSelecionado === g.grupo;
@@ -97,7 +97,7 @@ export function ResumoPremios({
               key={g.grupo}
               type="button"
               onClick={() => onSelectGrupo(ativo ? 0 : g.grupo)}
-              className={`rounded-xl border backdrop-blur-md px-3.5 py-2.5 text-left transition ${
+              className={`min-w-[138px] shrink-0 snap-start sm:min-w-0 rounded-xl border backdrop-blur-md px-3.5 py-2.5 text-left transition ${
                 ativo
                   ? 'border-white/25 bg-white/[0.09]'
                   : 'border-white/[0.07] bg-white/[0.02] hover:border-white/15 hover:bg-white/[0.05]'

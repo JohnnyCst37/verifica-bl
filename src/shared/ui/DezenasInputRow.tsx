@@ -110,7 +110,7 @@ export function DezenasInputRow({
   };
 
   return (
-    <div className="grid grid-cols-6 gap-2 sm:flex sm:items-center sm:gap-2.5">
+    <div className="grid grid-cols-6 gap-1.5 sm:flex sm:items-center sm:gap-2.5">
       {Array.from({ length: DEZENAS_POR_JOGO }, (_, idx) => {
         const val = values[idx] ?? '';
         const invalid = isDezenaParcialInvalida(val);
@@ -122,6 +122,7 @@ export function DezenasInputRow({
             }}
             type="text"
             inputMode="numeric"
+            pattern="[0-9]*"
             autoComplete="off"
             disabled={disabled}
             value={val}
@@ -135,7 +136,7 @@ export function DezenasInputRow({
             onKeyDown={(e) => handleKeyDown(idx, e)}
             onPaste={(e) => handlePaste(idx, e)}
             onBlur={(e) => handleBlur(idx, e.currentTarget.value)}
-            className={`h-12 w-full sm:w-14 rounded-xl border bg-black/40 text-center text-base font-bold font-mono text-white tabular-nums placeholder:text-zinc-600 focus:outline-none focus:ring-2 transition disabled:opacity-50 ${
+            className={`h-12 w-full sm:w-14 rounded-xl border bg-black/40 text-center text-lg sm:text-base font-bold font-mono text-white tabular-nums placeholder:text-zinc-600 focus:outline-none focus:ring-2 transition disabled:opacity-50 ${
               invalid
                 ? 'border-rose-400/70 focus:border-rose-400 focus:ring-rose-400/20'
                 : `border-white/10 ${ACCENT_RING[accent]}`
