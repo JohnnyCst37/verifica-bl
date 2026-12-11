@@ -1,0 +1,13 @@
+# PROGRESS_LOG — Verifica Bolão
+
+## 2026-12-11 — Entrega Inicial (v1.0.0)
+- Estruturação modular React 19 + TypeScript Strict + Tailwind CSS v4 + Vite.
+- Implementação do painel público `/` (leitura em tempo real de `configuracao/sorteio_oficial`, modo Simulação local sem escrita no banco, resumo de Senas/Quinas/Quadras, filtros por grupo/cartão/jogo/premiados, cards visuais estilo volante com destaque verde nas dezenas acertadas e badge Manual no Jogo 084).
+- Implementação da área `/admin` protegida por Firebase Auth (importação em lote via `writeBatch` para `controle_boloes_v1_5grupos.csv` com `;` e `cartao = Math.floor((num_jogo - 1) / 3) + 1`, cadastro dos 5 jogos manuais 084, publicação oficial de 31/12).
+- Adição de `firestore.rules`, `vercel.json`, testes unitários Vitest e árvore documental `repo-doctor`.
+
+## 2026-12-11 — Correção de Input de Dezenas + Redesign Dark Glassmorphism (`/glass-spatial-ui-pro`)
+- Correção do bug na digitação das dezenas (ex.: digitar `37` sobre `"03"` ou após perda de foco) via `src/shared/ui/dezenaInputUtils.ts`, `onFocus.select()`, remoção de `maxLength={2}` e navegação por `Backspace`/`Arrow`/`Space`/`Enter`, com cobertura de 5 testes unitários em `src/shared/ui/dezenaInputUtils.test.ts`.
+- Validação progressiva em `useSimulationMode.ts` para não exibir erro prematuro enquanto o usuário ainda preenche as 6 dezenas.
+- Redesign completo em **Dark Glassmorphism Espacial**: `GlassCard` translúcido com `backdrop-blur-xl`, reflexo specular superior, fundo radial obsidian, controles monocromáticos de alto contraste, micro-animações táteis via `motion/react` e acento neon cirúrgico em verde esmeralda/âmbar.
+- Login administrativo refatorado para padrão **Split Card V2** em `AdminLoginCard.tsx`.
