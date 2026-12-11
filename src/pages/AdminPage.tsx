@@ -19,7 +19,7 @@ export function AdminPage() {
     submitting,
     authError,
     isFirebaseConfigured,
-    login,
+    loginGoogle,
     logout,
   } = useAdminAuth();
 
@@ -65,7 +65,7 @@ export function AdminPage() {
             isFirebaseConfigured={isFirebaseConfigured}
             submitting={submitting}
             authError={authError}
-            onLogin={login}
+            onLoginGoogle={loginGoogle}
           />
         ) : (
           <>

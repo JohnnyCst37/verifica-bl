@@ -1,11 +1,24 @@
 import { useEffect, useState } from 'react';
 import { isFirebaseConfigured } from '../../../shared/firebase/client';
 import {
-  loginWithEmailPassword,
+  loginWithGoogle,
   logoutAdmin,
   subscribeAuthState,
   type AdminUser,
 } from '../services/authService';
+
+function formatGoogleAuthError(err: unknown): string {
+  if (typeof err === 'object' && err !== null && 'code' in err) {
+    const code = String((err as { code: unknown }).code);
+    if (code === 'auth/popup-closed-by-user') {
+      return 'Login com Google cancelado.';
+    }
+    if (code === 'auth/unauthorized-domain') {
+      return 'Domínio não autorizado no Firebase Auth. Adicione o domínio da Vercel em Authentication -> Settings -> Authorized domains.';
+    }
+  }
+  return err instanceof Error ? err.message : 'Falha ao autenticar com Google.';
+}
 
 export function useAdminAuth() {
   const [user, setUser] = useState<AdminUser | null>(null);
@@ -21,15 +34,13 @@ export function useAdminAuth() {
     return () => unsubscribe();
   }, []);
 
-  const login = async (email: string, password: string) => {
+  const loginGoogle = async () => {
     setSubmitting(true);
     setAuthError(null);
     try {
-      await loginWithEmailPassword({ email, password });
+      await loginWithGoogle();
     } catch (err) {
-      const msg =
-        err instanceof Error ? err.message : 'Falha ao autenticar no Firebase.';
-      setAuthError(msg);
+      setAuthError(formatGoogleAuthError(err));
     } finally {
       setSubmitting(false);
     }
@@ -45,7 +56,7 @@ export function useAdminAuth() {
     submitting,
     authError,
     isFirebaseConfigured,
-    login,
+    loginGoogle,
     logout,
   };
 }

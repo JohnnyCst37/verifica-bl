@@ -21,3 +21,5 @@ export const FIRESTORE_DOCS = {
   SORTEIO_OFICIAL: 'sorteio_oficial',
   SNAPSHOT_JOGOS: 'snapshot_jogos',
 } as const;
+
+export const ADMIN_AUTHORIZED_EMAIL = 'fernandesjohnnys@gmail.com';

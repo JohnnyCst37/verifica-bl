@@ -17,3 +17,7 @@
 - Ajuste em `scripts/audit_platform_health.mjs` para manter bloqueio rígido contra qualquer escrita aberta (`allow write/create/update/delete: if true`), aceitando apenas a leitura pública read-only documentada pela ADR 0001.
 - Atualização de `firebase` (`^13.5.0`) e `vitest` (`^5.1.2`) zerando todas as CVEs críticas e altas no `npm audit` (portão `pre-push` aprovado).
 - Configuração de `.env.local` para o projeto Firebase `cme-hospital` (fora do controle de versão via `.gitignore`) e push da branch `main` para `https://github.com/JohnnyCst37/verifica-bl`.
+
+## 2026-12-11 — Fix Race Condition nas Dezenas (`37 -> 03`) & Login Google Admin Zero Trust
+- Correção definitiva da race condition em `src/shared/ui/DezenasInputRow.tsx`: uso de `valuesRef` sincronizado, adiamento do avanço de foco via `requestAnimationFrame` e leitura direta de `e.currentTarget.value` no `onBlur` (impedindo que o `.focus()` síncrono dispare `onBlur` com valor antigo `"3"` -> `"03"` antes do re-render).
+- Migração da autenticação `/admin` para **Google Sign-In** (`GoogleAuthProvider` + `signInWithPopup`) travado em Zero Trust para `fernandesjohnnys@gmail.com` no client (`ADMIN_AUTHORIZED_EMAIL`, `authService.ts`) e nas regras do Firestore (`firestore.rules` com `email_verified == true && email == 'fernandesjohnnys@gmail.com'`).
