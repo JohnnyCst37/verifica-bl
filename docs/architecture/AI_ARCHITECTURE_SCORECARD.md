@@ -1,8 +1,8 @@
 # 🧠 Scorecard Arquitetural de IA, Coesão & Escalabilidade (verifica-bolão)
 
 > **Gerado por:** JF Architecture Sentinel v2.1 (Determinístico · Custo R$ 0,00 de Tokens)  
-> **Data:** 11/12/2026, 14:55:52  
-> **Stack Detectada:** React (^19.1.0) · Firebase (^11.6.1) · Tailwind CSS (^4.1.7)
+> **Data:** 11/12/2026, 15:09:41  
+> **Stack Detectada:** React (^19.1.0) · Firebase (^11.10.0) · Tailwind CSS (^4.1.7)
 
 ---
 

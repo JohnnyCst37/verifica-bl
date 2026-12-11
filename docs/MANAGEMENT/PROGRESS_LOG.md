@@ -11,3 +11,8 @@
 - Validação progressiva em `useSimulationMode.ts` para não exibir erro prematuro enquanto o usuário ainda preenche as 6 dezenas.
 - Redesign completo em **Dark Glassmorphism Espacial**: `GlassCard` translúcido com `backdrop-blur-xl`, reflexo specular superior, fundo radial obsidian, controles monocromáticos de alto contraste, micro-animações táteis via `motion/react` e acento neon cirúrgico em verde esmeralda/âmbar.
 - Login administrativo refatorado para padrão **Split Card V2** em `AdminLoginCard.tsx`.
+
+## 2026-12-11 — Governança JF Architecture Sentinel v2.1 & Push GitHub
+- Aplicação completa do `repo-doctor.mjs` (`.sentinel-baseline.json`, `scripts/audit_platform_health.mjs`, `scripts/audit_docs_health.mjs`, `.git/hooks/pre-push` e árvore documental multi-agente com scorecard `100/100`).
+- Ajuste em `scripts/audit_platform_health.mjs` para manter bloqueio rígido contra qualquer escrita aberta (`allow write/create/update/delete: if true`), aceitando apenas a leitura pública read-only documentada pela ADR 0001.
+- Configuração de `.env.local` para o projeto Firebase `cme-hospital` (fora do controle de versão via `.gitignore`) e push da branch `main` para `https://github.com/JohnnyCst37/verifica-bl`.

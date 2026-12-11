@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "audit:docs": "node scripts/audit_docs_health.mjs"
+    "audit:docs": "node scripts/audit_docs_health.mjs",
+    "audit:platform": "node scripts/audit_platform_health.mjs"
   },
   "dependencies": {
     "firebase": "^11.10.0",

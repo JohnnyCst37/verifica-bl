@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T19:09:41.242Z",
+  "files": {
+    "src/shared/domain/matchEngine.ts": {
+      "sloc": 178,
+      "role": "SERVICE_API",
+      "hooksTotal": 0,
+      "mixingCodes": [
+        "M4"
+      ]
+    },
+    "src/shared/domain/bolaoConstants.ts": {
+      "sloc": 19,
+      "role": "STATIC_CATALOG",
+      "hooksTotal": 0,
+      "mixingCodes": [
+        "M4"
+      ]
+    }
+  }
+}
