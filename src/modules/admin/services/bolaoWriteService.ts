@@ -69,7 +69,7 @@ export async function batchImportJogos(jogos: readonly Jogo[]): Promise<number> 
       batch.set(ref, {
         grupo: jogo.grupo,
         num_jogo: jogo.num_jogo,
-        cartao: Math.floor((jogo.num_jogo - 1) / 3) + 1,
+        cartao: jogo.cartao || Math.floor((jogo.num_jogo - 1) / 3) + 1,
         dezenas: [...jogo.dezenas],
         manual: jogo.manual,
       });

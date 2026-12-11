@@ -1,4 +1,5 @@
 import {
+  CARTOES_POR_GRUPO,
   JOGOS_POR_GRUPO,
   JOGO_MANUAL_NUMERO,
   TOTAL_GRUPOS,
@@ -11,12 +12,14 @@ import type {
 import {
   calcularCartao,
   criarJogoId,
+  formatarCartao,
   formatarDezena,
   validarDezenas,
 } from '../../../shared/domain/matchEngine';
 
 interface CsvColumnMap {
   readonly grupoIdx: number;
+  readonly cartaoIdx: number;
   readonly numJogoIdx: number;
   readonly dezenaIdxs: readonly number[];
   readonly jogoCompletoIdx: number;
@@ -24,6 +27,7 @@ interface CsvColumnMap {
 
 const DEFAULT_COLUMN_MAP: CsvColumnMap = {
   grupoIdx: 0,
+  cartaoIdx: -1,
   numJogoIdx: 1,
   dezenaIdxs: [2, 3, 4, 5, 6, 7],
   jogoCompletoIdx: -1,
@@ -63,6 +67,9 @@ function detectColumnMap(headerCols: readonly string[]): CsvColumnMap {
   const grupoIdx = norm.findIndex((h) =>
     ['grupo', 'bolao', 'num_grupo', 'grupo_id'].includes(h),
   );
+  const cartaoIdx = norm.findIndex((h) =>
+    ['cartao', 'num_cartao', 'n_cartao'].includes(h),
+  );
   const numJogoIdx = norm.findIndex((h) =>
     ['num_jogo', 'numero_jogo', 'n_jogo', 'jogo'].includes(h),
   );
@@ -83,6 +90,7 @@ function detectColumnMap(headerCols: readonly string[]): CsvColumnMap {
 
   return {
     grupoIdx,
+    cartaoIdx,
     numJogoIdx,
     dezenaIdxs:
       dezenaIdxs.length === 6
@@ -109,13 +117,30 @@ function extractDezenasFromRow(
     return tokens.map((t) => Number.parseInt(t, 10));
   }
 
-  const fallbackTail = cols.slice(map.numJogoIdx + 1).map((c) => c.trim()).filter(Boolean);
+  const fallbackTail = cols
+    .slice(map.numJogoIdx + 1)
+    .map((c) => c.trim())
+    .filter(Boolean);
   if (fallbackTail.length === 1) {
     const tokens = fallbackTail[0].match(/\d+/g) ?? [];
     return tokens.map((t) => Number.parseInt(t, 10));
   }
 
   return fallbackTail.slice(0, 6).map((token) => parseIntStrict(token));
+}
+
+function resolveCartao(
+  cols: readonly string[],
+  cartaoIdx: number,
+  numJogo: number,
+): number {
+  if (cartaoIdx >= 0) {
+    const parsed = parseIntStrict(cols[cartaoIdx] ?? '');
+    if (Number.isInteger(parsed) && parsed >= 1 && parsed <= CARTOES_POR_GRUPO) {
+      return parsed;
+    }
+  }
+  return calcularCartao(numJogo);
 }
 
 export function parseControleBoloesCsv(csvContent: string): CsvParseResult {
@@ -147,30 +172,17 @@ export function parseControleBoloesCsv(csvContent: string): CsvParseResult {
     const numJogo = parseIntStrict(rawNumJogo);
 
     if (!Number.isInteger(grupo) || grupo < 1 || grupo > TOTAL_GRUPOS) {
-      erros.push({
-        linha: lineNumber,
-        motivo: `Grupo inválido (${rawGrupo}).`,
-        conteudo: line,
-      });
+      erros.push({ linha: lineNumber, motivo: `Grupo inválido (${rawGrupo}).`, conteudo: line });
       return;
     }
     if (!Number.isInteger(numJogo) || numJogo < 1 || numJogo > JOGOS_POR_GRUPO) {
-      erros.push({
-        linha: lineNumber,
-        motivo: `Número de jogo inválido (${rawNumJogo}).`,
-        conteudo: line,
-      });
+      erros.push({ linha: lineNumber, motivo: `Número de jogo inválido (${rawNumJogo}).`, conteudo: line });
       return;
     }
 
-    const rawDezenas = extractDezenasFromRow(cols, columnMap);
-    const validation = validarDezenas(rawDezenas);
+    const validation = validarDezenas(extractDezenasFromRow(cols, columnMap));
     if (!validation.valid) {
-      erros.push({
-        linha: lineNumber,
-        motivo: validation.error ?? 'Dezenas inválidas.',
-        conteudo: line,
-      });
+      erros.push({ linha: lineNumber, motivo: validation.error ?? 'Dezenas inválidas.', conteudo: line });
       return;
     }
 
@@ -185,7 +197,7 @@ export function parseControleBoloesCsv(csvContent: string): CsvParseResult {
       id,
       grupo,
       num_jogo: numJogo,
-      cartao: calcularCartao(numJogo),
+      cartao: resolveCartao(cols, columnMap.cartaoIdx, numJogo),
       dezenas: validation.normalized,
       manual: numJogo === JOGO_MANUAL_NUMERO,
     });
@@ -195,12 +207,13 @@ export function parseControleBoloesCsv(csvContent: string): CsvParseResult {
 }
 
 export function generateSampleCsv(jogos: readonly Jogo[]): string {
-  const header = 'Versao;Grupo;Num_Jogo;D1;D2;D3;D4;D5;D6;Jogo_Completo';
+  const header = 'Versao;Grupo;Cartao;Num_Jogo;D1;D2;D3;D4;D5;D6;Jogo_Completo';
   const rows = jogos.map((j) => {
     const dezenasFmt = j.dezenas.map(formatarDezena);
     return [
       'v1',
       `BOLÃO #${String(j.grupo).padStart(2, '0')}`,
+      formatarCartao(j.cartao),
       String(j.num_jogo).padStart(3, '0'),
       ...dezenasFmt,
       dezenasFmt.join(' - '),

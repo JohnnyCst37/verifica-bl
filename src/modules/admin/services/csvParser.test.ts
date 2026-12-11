@@ -33,6 +33,39 @@ describe('parseControleBoloesCsv', () => {
     });
   });
 
+  it('suporta o cabecalho oficial com coluna Cartao (Versao;Grupo;Cartao;Num_Jogo;D1..D6;Jogo_Completo)', () => {
+    const csv = [
+      '\uFEFFVersao;Grupo;Cartao;Num_Jogo;D1;D2;D3;D4;D5;D6;Jogo_Completo',
+      'v1;BOLÃO #01 (GRUPO A);01;001;01;06;21;43;51;52;01 - 06 - 21 - 43 - 51 - 52',
+      'v1;BOLÃO #02 (GRUPO B);02;004;02;16;28;36;37;49;02 - 16 - 28 - 36 - 37 - 49',
+      'v1;BOLÃO #05 (GRUPO E);28;083;22;23;28;33;48;51;22 - 23 - 28 - 33 - 48 - 51',
+    ].join('\n');
+
+    const result = parseControleBoloesCsv(csv);
+
+    expect(result.erros).toHaveLength(0);
+    expect(result.jogos).toHaveLength(3);
+    expect(result.jogos[0]).toMatchObject({
+      id: 'G01_J001',
+      grupo: 1,
+      cartao: 1,
+      num_jogo: 1,
+      dezenas: [1, 6, 21, 43, 51, 52],
+    });
+    expect(result.jogos[1]).toMatchObject({
+      id: 'G02_J004',
+      grupo: 2,
+      cartao: 2,
+      num_jogo: 4,
+    });
+    expect(result.jogos[2]).toMatchObject({
+      id: 'G05_J083',
+      grupo: 5,
+      cartao: 28,
+      num_jogo: 83,
+    });
+  });
+
   it('importa integralmente o arquivo oficial docs/controle/controle_boloes_v1_5grupos.csv', () => {
     const csvPath = path.resolve(
       process.cwd(),

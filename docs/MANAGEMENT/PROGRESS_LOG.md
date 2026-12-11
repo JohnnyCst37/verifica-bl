@@ -25,3 +25,7 @@
 ## 2026-12-11 — Fix Parser CSV Dinâmico (`Versao;Grupo;Num_Jogo;D1..D6;Jogo_Completo`)
 - Atualização de `src/modules/admin/services/csvParser.ts` para mapear colunas dinamicamente pelo cabeçalho (eliminando o deslocamento causado pela coluna `Versao` na posição 0 e mantendo retrocompatibilidade com `grupo;num_jogo;d1..d6`).
 - Validação em teste unitário (`csvParser.test.ts`) diretamente sobre `docs/controle/controle_boloes_v1_5grupos.csv`: **415 jogos válidos (83 por grupo) e 0 erros**.
+
+## 2026-12-11 — Deploy de Rules em `cme-hospital` & Suporte à Coluna `Cartao` no CSV
+- Adição de `firebase.json` e `.firebaserc` apontando para o projeto `cme-hospital` e deploy concluído de `firestore.rules` e `firestore.indexes.json` via Firebase CLI.
+- Atualização de `csvParser.ts`, `bolaoWriteService.ts`, `CsvImporterSection.tsx` e `csvParser.test.ts` para suportar nativamente o formato padrão `Versao;Grupo;Cartao;Num_Jogo;D1..D6;Jogo_Completo` (com fallback automático de cálculo de cartão quando ausente).
