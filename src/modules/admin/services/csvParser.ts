@@ -15,6 +15,28 @@ import {
   validarDezenas,
 } from '../../../shared/domain/matchEngine';
 
+interface CsvColumnMap {
+  readonly grupoIdx: number;
+  readonly numJogoIdx: number;
+  readonly dezenaIdxs: readonly number[];
+  readonly jogoCompletoIdx: number;
+}
+
+const DEFAULT_COLUMN_MAP: CsvColumnMap = {
+  grupoIdx: 0,
+  numJogoIdx: 1,
+  dezenaIdxs: [2, 3, 4, 5, 6, 7],
+  jogoCompletoIdx: -1,
+};
+
+function normalizeHeader(col: string): string {
+  return col
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toLowerCase();
+}
+
 function parseGrupo(raw: string): number {
   const match = raw.match(/\d+/);
   return match ? Number.parseInt(match[0], 10) : Number.NaN;
@@ -25,25 +47,75 @@ function parseIntStrict(raw: string): number {
   return cleaned ? Number.parseInt(cleaned, 10) : Number.NaN;
 }
 
-function extractDezenasFromRow(cols: readonly string[]): number[] {
-  // Suporta formato com 6 colunas (d1..d6 a partir do índice 2) ou coluna única combinada.
-  const tail = cols.slice(2).map((c) => c.trim()).filter(Boolean);
-  if (tail.length === 1) {
-    const tokens = tail[0].match(/\d+/g) ?? [];
-    return tokens.map((t) => Number.parseInt(t, 10));
-  }
-  return tail.slice(0, 6).map((token) => parseIntStrict(token));
-}
-
 function isHeaderLine(cols: readonly string[]): boolean {
-  const joined = cols.join(';').toLowerCase();
+  const joined = cols.map(normalizeHeader).join(';');
   return (
     joined.includes('grupo') ||
     joined.includes('bolao') ||
-    joined.includes('bolão') ||
     joined.includes('num_jogo') ||
     joined.includes('dezena')
   );
+}
+
+function detectColumnMap(headerCols: readonly string[]): CsvColumnMap {
+  const norm = headerCols.map(normalizeHeader);
+
+  const grupoIdx = norm.findIndex((h) =>
+    ['grupo', 'bolao', 'num_grupo', 'grupo_id'].includes(h),
+  );
+  const numJogoIdx = norm.findIndex((h) =>
+    ['num_jogo', 'numero_jogo', 'n_jogo', 'jogo'].includes(h),
+  );
+  const jogoCompletoIdx = norm.findIndex((h) =>
+    ['jogo_completo', 'dezenas', 'numeros'].includes(h),
+  );
+
+  const dezenaIdxs: number[] = [];
+  norm.forEach((h, idx) => {
+    if (/^(?:d|dezena|n|num|bola)[ _-]?[1-6]$/.test(h)) {
+      dezenaIdxs.push(idx);
+    }
+  });
+
+  if (grupoIdx < 0 || numJogoIdx < 0) {
+    return DEFAULT_COLUMN_MAP;
+  }
+
+  return {
+    grupoIdx,
+    numJogoIdx,
+    dezenaIdxs:
+      dezenaIdxs.length === 6
+        ? dezenaIdxs
+        : Array.from({ length: 6 }, (_, i) => numJogoIdx + 1 + i),
+    jogoCompletoIdx,
+  };
+}
+
+function extractDezenasFromRow(
+  cols: readonly string[],
+  map: CsvColumnMap,
+): number[] {
+  const individuais = map.dezenaIdxs
+    .map((idx) => cols[idx]?.trim() ?? '')
+    .filter(Boolean);
+
+  if (individuais.length === 6) {
+    return individuais.map((token) => parseIntStrict(token));
+  }
+
+  if (map.jogoCompletoIdx >= 0 && cols[map.jogoCompletoIdx]) {
+    const tokens = cols[map.jogoCompletoIdx].match(/\d+/g) ?? [];
+    return tokens.map((t) => Number.parseInt(t, 10));
+  }
+
+  const fallbackTail = cols.slice(map.numJogoIdx + 1).map((c) => c.trim()).filter(Boolean);
+  if (fallbackTail.length === 1) {
+    const tokens = fallbackTail[0].match(/\d+/g) ?? [];
+    return tokens.map((t) => Number.parseInt(t, 10));
+  }
+
+  return fallbackTail.slice(0, 6).map((token) => parseIntStrict(token));
 }
 
 export function parseControleBoloesCsv(csvContent: string): CsvParseResult {
@@ -53,33 +125,45 @@ export function parseControleBoloesCsv(csvContent: string): CsvParseResult {
   const jogos: Jogo[] = [];
   const erros: CsvRowError[] = [];
   const seenIds = new Set<string>();
+  let columnMap: CsvColumnMap = DEFAULT_COLUMN_MAP;
 
   lines.forEach((line, index) => {
     const lineNumber = index + 1;
     const cols = line.split(';').map((c) => c.trim());
 
-    if (index === 0 && isHeaderLine(cols)) return;
+    if (index === 0 && isHeaderLine(cols)) {
+      columnMap = detectColumnMap(cols);
+      return;
+    }
+
     if (cols.length < 3) {
       erros.push({ linha: lineNumber, motivo: 'Colunas insuficientes.', conteudo: line });
       return;
     }
 
-    const grupo = parseGrupo(cols[0]);
-    const numJogo = parseIntStrict(cols[1]);
+    const rawGrupo = cols[columnMap.grupoIdx] ?? '';
+    const rawNumJogo = cols[columnMap.numJogoIdx] ?? '';
+    const grupo = parseGrupo(rawGrupo);
+    const numJogo = parseIntStrict(rawNumJogo);
+
     if (!Number.isInteger(grupo) || grupo < 1 || grupo > TOTAL_GRUPOS) {
-      erros.push({ linha: lineNumber, motivo: `Grupo inválido (${cols[0]}).`, conteudo: line });
+      erros.push({
+        linha: lineNumber,
+        motivo: `Grupo inválido (${rawGrupo}).`,
+        conteudo: line,
+      });
       return;
     }
     if (!Number.isInteger(numJogo) || numJogo < 1 || numJogo > JOGOS_POR_GRUPO) {
       erros.push({
         linha: lineNumber,
-        motivo: `Número de jogo inválido (${cols[1]}).`,
+        motivo: `Número de jogo inválido (${rawNumJogo}).`,
         conteudo: line,
       });
       return;
     }
 
-    const rawDezenas = extractDezenasFromRow(cols);
+    const rawDezenas = extractDezenasFromRow(cols, columnMap);
     const validation = validarDezenas(rawDezenas);
     if (!validation.valid) {
       erros.push({
@@ -111,13 +195,16 @@ export function parseControleBoloesCsv(csvContent: string): CsvParseResult {
 }
 
 export function generateSampleCsv(jogos: readonly Jogo[]): string {
-  const header = 'grupo;num_jogo;d1;d2;d3;d4;d5;d6';
-  const rows = jogos.map((j) =>
-    [
-      j.grupo,
+  const header = 'Versao;Grupo;Num_Jogo;D1;D2;D3;D4;D5;D6;Jogo_Completo';
+  const rows = jogos.map((j) => {
+    const dezenasFmt = j.dezenas.map(formatarDezena);
+    return [
+      'v1',
+      `BOLÃO #${String(j.grupo).padStart(2, '0')}`,
       String(j.num_jogo).padStart(3, '0'),
-      ...j.dezenas.map(formatarDezena),
-    ].join(';'),
-  );
+      ...dezenasFmt,
+      dezenasFmt.join(' - '),
+    ].join(';');
+  });
   return [header, ...rows].join('\n');
 }

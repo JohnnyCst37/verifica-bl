@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseControleBoloesCsv } from './csvParser';
 
@@ -28,6 +30,40 @@ describe('parseControleBoloesCsv', () => {
       num_jogo: 84,
       cartao: 28,
       manual: true,
+    });
+  });
+
+  it('importa integralmente o arquivo oficial docs/controle/controle_boloes_v1_5grupos.csv', () => {
+    const csvPath = path.resolve(
+      process.cwd(),
+      'docs/controle/controle_boloes_v1_5grupos.csv',
+    );
+    const content = fs.readFileSync(csvPath, 'utf8');
+    const result = parseControleBoloesCsv(content);
+
+    expect(result.erros).toHaveLength(0);
+    expect(result.jogos).toHaveLength(415);
+
+    for (let g = 1; g <= 5; g += 1) {
+      expect(result.jogos.filter((j) => j.grupo === g)).toHaveLength(83);
+    }
+
+    expect(result.jogos[0]).toMatchObject({
+      id: 'G01_J001',
+      grupo: 1,
+      num_jogo: 1,
+      cartao: 1,
+      dezenas: [1, 6, 21, 43, 51, 52],
+      manual: false,
+    });
+
+    const ultimo = result.jogos[result.jogos.length - 1];
+    expect(ultimo).toMatchObject({
+      id: 'G05_J083',
+      grupo: 5,
+      num_jogo: 83,
+      cartao: 28,
+      manual: false,
     });
   });
 

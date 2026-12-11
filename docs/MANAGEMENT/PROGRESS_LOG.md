@@ -21,3 +21,7 @@
 ## 2026-12-11 — Fix Race Condition nas Dezenas (`37 -> 03`) & Login Google Admin Zero Trust
 - Correção definitiva da race condition em `src/shared/ui/DezenasInputRow.tsx`: uso de `valuesRef` sincronizado, adiamento do avanço de foco via `requestAnimationFrame` e leitura direta de `e.currentTarget.value` no `onBlur` (impedindo que o `.focus()` síncrono dispare `onBlur` com valor antigo `"3"` -> `"03"` antes do re-render).
 - Migração da autenticação `/admin` para **Google Sign-In** (`GoogleAuthProvider` + `signInWithPopup`) travado em Zero Trust para `fernandesjohnnys@gmail.com` no client (`ADMIN_AUTHORIZED_EMAIL`, `authService.ts`) e nas regras do Firestore (`firestore.rules` com `email_verified == true && email == 'fernandesjohnnys@gmail.com'`).
+
+## 2026-12-11 — Fix Parser CSV Dinâmico (`Versao;Grupo;Num_Jogo;D1..D6;Jogo_Completo`)
+- Atualização de `src/modules/admin/services/csvParser.ts` para mapear colunas dinamicamente pelo cabeçalho (eliminando o deslocamento causado pela coluna `Versao` na posição 0 e mantendo retrocompatibilidade com `grupo;num_jogo;d1..d6`).
+- Validação em teste unitário (`csvParser.test.ts`) diretamente sobre `docs/controle/controle_boloes_v1_5grupos.csv`: **415 jogos válidos (83 por grupo) e 0 erros**.

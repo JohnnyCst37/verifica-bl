@@ -66,7 +66,7 @@ export function CsvImporterSection({ onImportSuccess }: CsvImporterSectionProps)
           {fileName || 'Clique para selecionar o arquivo CSV (;)'}
         </span>
         <span className="text-xs text-zinc-500 mt-1">
-          Formato esperado: grupo;num_jogo;d1;d2;d3;d4;d5;d6
+          Formato esperado: Versao;Grupo;Num_Jogo;D1;D2;D3;D4;D5;D6;Jogo_Completo (ou grupo;num_jogo;d1..d6)
         </span>
         <input
           type="file"
